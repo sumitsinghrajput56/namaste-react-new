@@ -5,7 +5,8 @@ import Body from "./components/Body";
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
 import Contact from "./components/Contact";
 import Error from "./components/Error";
-import RestaurantMenu from "./components/Restaurantmenu";
+import RestaurantMenu from "./components/RestaurantMenu";
+// import RestaurantMenu from "./components/Restaurantmenu";
 // import About from "./components/About";
 // import Grocery from "./components/Grocery";
 

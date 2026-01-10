@@ -3,13 +3,13 @@ import Shimmer from "./Shimmer";
 import { MENU_URL } from "../utils/constants";
 import { useParams } from "react-router-dom";
 import useRestaurantMenu from "../utils/useRestaurantMenu";
+import RestaurantCategory from "./RestaurantCategory";
 
 const RestaurantMenu = () => {
   const { restId } = useParams();
 
   const resInfo = useRestaurantMenu(restId);
 
-  console.log("resInfo:"+resInfo);
 
   if (resInfo === null) return <Shimmer />;
 
@@ -19,40 +19,44 @@ const RestaurantMenu = () => {
   //   const { name, cuisines, costForTwoMessage } =
   // resInfo?.card[0]?.card?.card?.info;
 
-  const info =
-  resInfo?.card?.[0]?.card?.card?.info;
+  const info = resInfo?.card?.[0]?.card?.card?.info;
 
-const name = info?.name;
-const cuisines = info?.cuisines;
-const costForTwoMessage = info?.costForTwoMessage;
-
-
+  const name = info?.name;
+  const cuisines = info?.cuisines;
+  const costForTwoMessage = info?.costForTwoMessage;
 
   // const { itemCards } =
   //   resInfo?.card[2]?.groupCard?.cardsGroupMap?.REGULAR?.cards[1]?.card;
 
   const itemCards =
-  resInfo?.card?.[2]?.groupCard?.cardsGroupMap?.REGULAR?.cards?.[1]?.card
-    ?.itemCards || [];
+    resInfo?.card?.[2]?.groupCard?.cardsGroupMap?.REGULAR?.cards?.[1]?.card
+      ?.itemCards || [];
+
+  const categories =
+    resInfo?.card?.[2]?.groupCard?.cardsGroupMap?.REGULAR?.cards.filter(
+      (c) =>
+        c.card?.["card"]?.["@type"] ==
+        "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory"
+    );
 
 
   return (
-    <div className="menu">
-      <h1>{name}</h1>
-      <p>
+    <div className="text-center">
+      <h1 className="font-bold my-6 text-2xl">{name}</h1>
+      <p className="font-bold text-lg">
         {cuisines.join(", ")}-{costForTwoMessage}
       </p>
-      <h2>Menu</h2>
-      <ul>
-        {itemCards.map((item) => (
-          <li key={item.card.info.id}>
-            {item.card.info.name} {"RS."}
-            {item.card.info.price / 100 || item.card.info.defaultPrice / 100}
-          </li>
-        ))}
-        <li>Burgers</li>
-        <li>Diet Coke</li>
-      </ul>
+      {/* categories accordians start */}
+     {
+  categories.map((category) => (
+    <RestaurantCategory
+      key={category?.card?.card?.title}
+      data={category?.card?.card}
+    />
+  ))
+}
+
+      {/* categories accordians end */}
     </div>
   );
 };

@@ -10,7 +10,6 @@ const Body = () => {
   const [listOfRestaurants, setListOfRestaurants] = useState([]);
   const [filteredRestaurant, setFilteredRestaurant] = useState([]);
 
-  console.log("filteredRestaurant",filteredRestaurant);
 
   // whenever state variable update, react triggers a reconciliation cycle (re-renders the component) 
 
